@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gaza Market | سوق غزة</title>
+    <!-- <link rel="icon" href="img/logo-icon.png"> -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/all.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg nav-bar shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img src="assets/img/logo.gaza.png" alt="Gaza Market" />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <div class="d-flex align-items-center gap-2 me-auto ms-3">
+            <form class="search-form">
+              <div class="position-relative">
+                <input
+                  class="form-control search-input"
+                  type="search"
+                  placeholder="Search for a product..."
+                />
+                <i class="fas fa-search search-icon"></i>
+              </div>
+            </form>
+            <ul class="navbar-nav">
+              <li class="nav-item dropdown">
+                <p
+                  class="nav-link dropdown-toggle mb-0"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Select Area
+                </p>
+                <ul
+                  class="dropdown-menu p-2"
+                  style="width: 260px"
+                  data-bs-auto-close="outside"
+                >
+                  <li>
+                    <p class="dropdown-header">
+                      <i class="fas fa-globe me-2"></i>All regions
+                    </p>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <span
+                      class="dropdown-item d-flex justify-content-between align-items-center region-toggle"
+                      style="cursor: pointer"
+                    >
+                      Central Gaza
+                      <i class="fas fa-angle-right arrow"></i>
+                    </span>
+                    <div class="sub-menu ps-3" style="display: none">
+                      <a class="dropdown-item" href="#">Nuseirat</a>
+                      <a class="dropdown-item" href="#">Breij</a>
+                      <a class="dropdown-item" href="#">Maghazi</a>
+                      <a class="dropdown-item" href="#">Zawayda</a>
+                      <a class="dropdown-item" href="#">Deir al-Balah</a>
+                    </div>
+                  </li>
+                  <li>
+                    <span
+                      class="dropdown-item d-flex justify-content-between align-items-center region-toggle"
+                      style="cursor: pointer"
+                    >
+                      South Gaza
+                      <i class="fas fa-angle-right arrow"></i>
+                    </span>
+                    <div class="sub-menu ps-3" style="display: none">
+                      <a class="dropdown-item" href="#">Khan Yunis</a>
+                      <a class="dropdown-item" href="#">Rafah</a>
+                      <a class="dropdown-item" href="#">Mawasi-Khan Yunis</a>
+                      <a class="dropdown-item" href="#">Mawasi Al-Qarara</a>
+                    </div>
+                  </li>
+                  <li>
+                    <span
+                      class="dropdown-item d-flex justify-content-between align-items-center region-toggle"
+                      style="cursor: pointer"
+                    >
+                      North Gaza
+                      <i class="fas fa-angle-right arrow"></i>
+                    </span>
+                    <div class="sub-menu ps-3" style="display: none">
+                      <a class="dropdown-item" href="#">Alrimal</a>
+                      <a class="dropdown-item" href="#">Alshaati</a>
+                      <a class="dropdown-item" href="#">Sheikh-Radwan</a>
+                      <a class="dropdown-item" href="#">Saftawi</a>
+                      <a class="dropdown-item" href="#">Beit-Hanoun</a>
+                      <a class="dropdown-item" href="#">Beit-Lahia</a>
+                      <a class="dropdown-item" href="#">Tal Al-Hawa</a>
+                      <a class="dropdown-item" href="#">Jabalia</a>
+                    </div>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button
+              class="btn addition-btn"
+              data-bs-toggle="modal"
+              data-bs-target="#additionModal"
+            >
+              <i class="fas fa-plus"></i>
+              Addition
+            </button>
+
+            <!-- <button class="btn addition-btn">
+              <i class="fas fa-plus"></i>
+              Addition
+            </button> -->
+            <div class="lang-switcher">
+              <div class="selected-lang">
+                <img src="assets/img/us.svg" alt="EN" />
+              </div>
+              <ul class="lang-dropdown">
+                <li data-lang="en">
+                  <img src="assets/img/us.svg" alt="American flag" width="20" />
+                  English
+                </li>
+                <li data-lang="ar">
+                  <img
+                    src="assets/img/ps.svg"
+                    alt="Palestinian flag"
+                    width="20"
+                  />
+                  العربية
+                </li>
+              </ul>
+            </div>
+            <button class="theme-btn">
+              <i class="fas fa-moon icon-day"></i>
+              <i class="fas fa-sun icon-night"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <section class="region-selector-section">
+      <div class="region-selector-wrapper">
+        <h1>Where do you live ?</h1>
+        <p class="region-selector-title">
+          Select your region to view prices near you
+        </p>
+
+        <div class="region-accordion">
+          <div class="region-card" data-region="north">
+            <div class="region-card-header">
+              <i class="fas fa-chevron-down region-chevron"></i>
+              <div class="region-card-header-right">
+                <span class="region-name">North Gaza</span>
+                <span class="region-dot dot-north"></span>
+              </div>
+              <span class="region-count">8 regions</span>
+            </div>
+            <div class="region-card-body">
+              <div class="region-tags">
+                <span
+                  class="region-tag"
+                  data-area="Alrimal"
+                  data-region-name="North Gaza"
+                  >Alrimal</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Alshaati"
+                  data-region-name="North Gaza"
+                  >Alshaati</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Sheikh-Radwan"
+                  data-region-name="North Gaza"
+                  >Sheikh-Radwan</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Saftawi"
+                  data-region-name="North Gaza"
+                  >Saftawi</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Beit-Hanoun"
+                  data-region-name="North Gaza"
+                  >Beit-Hanoun</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Beit-Lahia"
+                  data-region-name="North Gaza"
+                  >Beit-Lahia</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Tal Al-Hawa"
+                  data-region-name="North Gaza"
+                  >Tal Al-Hawa</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Jabalia"
+                  data-region-name="North Gaza"
+                  >Jabalia</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="region-card" data-region="central">
+            <div class="region-card-header">
+              <i class="fas fa-chevron-down region-chevron"></i>
+              <div class="region-card-header-right">
+                <span class="region-name">Central Gaza</span>
+                <span class="region-dot dot-central"></span>
+              </div>
+              <span class="region-count">5 regions</span>
+            </div>
+            <div class="region-card-body">
+              <div class="region-tags">
+                <span
+                  class="region-tag"
+                  data-area="Nuseirat"
+                  data-region-name="Central Gaza"
+                  >Nuseirat</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Breij"
+                  data-region-name="Central Gaza"
+                  >Breij</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Maghazi"
+                  data-region-name="Central Gaza"
+                  >Maghazi</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Zawayda"
+                  data-region-name="Central Gaza"
+                  >Zawayda</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Deir al-Balah"
+                  data-region-name="Central Gaza"
+                  >Deir al-Balah</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="region-card" data-region="south">
+            <div class="region-card-header">
+              <i class="fas fa-chevron-down region-chevron"></i>
+              <div class="region-card-header-right">
+                <span class="region-name">South Gaza</span>
+                <span class="region-dot dot-south"></span>
+              </div>
+              <span class="region-count">4 regions</span>
+            </div>
+            <div class="region-card-body">
+              <div class="region-tags">
+                <span
+                  class="region-tag"
+                  data-area="Khan Yunis"
+                  data-region-name="South Gaza"
+                  >Khan Yunis</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Rafah"
+                  data-region-name="South Gaza"
+                  >Rafah</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Muassal al-Qarara"
+                  data-region-name="South Gaza"
+                  >Muassal al-Qarara</span
+                >
+                <span
+                  class="region-tag"
+                  data-area="Muassal Khan Yunis"
+                  data-region-name="South Gaza"
+                  >Muassal Khan Yunis</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="selected-region-display" id="selectedRegionDisplay">
+          <i class="fas fa-location-dot selected-region-icon"></i>
+          <div class="selected-region-info">
+            <span class="selected-region-label">Region selection</span>
+            <span class="selected-region-value" id="selectedRegionValue"
+              >—</span
+            >
+          </div>
+        </div>
+        <button class="start-btn" id="startBtn">
+          Start browsing prices in your area
+          <!-- <i class="fas fa-arrow-right start-btn-arrow"></i> -->
+        </button>
+      </div>
+    </section>
+    <!-- Addition Modal -->
+    <div
+      class="modal fade"
+      id="additionModal"
+      tabindex="-1"
+      aria-labelledby="additionModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content addition-modal-content">
+          <!-- Header -->
+          <div class="addition-modal-header">
+            <button
+              type="button"
+              class="addition-close-btn"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+            <div class="addition-modal-title-wrap">
+              <h5 class="addition-modal-title" id="additionModalLabel">
+                Addition
+              </h5>
+              <p class="addition-modal-subtitle">What would you like to add?</p>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="addition-modal-body">
+            <!-- Option 1 -->
+            <div class="addition-option" data-action="add-price">
+              <div class="addition-option-icon">
+                <i class="fas fa-tag"></i>
+              </div>
+              <div class="addition-option-text">
+                <h6>Add a product price</h6>
+                <span
+                  >Spotted a price at a local shop? help your neighbors shop
+                  smarter.</span
+                >
+                <em>e.g. 1kg sugar at Abu Khaled's grocery = ₪8</em>
+              </div>
+            </div>
+
+            <!-- Option 2 -->
+
+            <div class="addition-option" data-action="add-store">
+              <div class="addition-option-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="addition-option-text">
+                <h6>Add Store or Shop</h6>
+                <span
+                  >Your neighborhood shop deserves to be found. Add it in
+                  seconds.</span
+                >
+                <em>e.g. Abu Ahmad's grocery store – Jabalia</em>
+              </div>
+            </div>
+
+            <!-- Option 3 -->
+            <div class="addition-option" data-action="add-listing">
+              <div class="addition-option-icon">
+                <i class="fas fa-bullhorn"></i>
+              </div>
+              <div class="addition-option-text">
+                <h6>Post a marketplace listing</h6>
+                <span
+                  >Someone out there needs exactly what you have. List it free.</span
+                >
+                <em>e.g. phone, furniture, clothing</em>
+              </div>
+            </div>
+
+            <!-- Note -->
+            <div class="addition-note">
+              <i class="fas fa-heart addition-note-icon"></i>
+              <p>This community runs on people like you. Thank you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
